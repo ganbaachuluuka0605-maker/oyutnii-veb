@@ -51,7 +51,7 @@ namespace Oyutan_veb
                 Location = new Point(25, 22),
                 Size = new Size(135, 25),
                 Font = new Font("Segoe UI", 10),
-                Text = "M.IT24D013"
+                Text = "M.IT24D017"
             };
 
             chkScholarship = new CheckBox
@@ -123,7 +123,7 @@ namespace Oyutan_veb
                 Location = new Point(25, 392),
                 Size = new Size(135, 25),
                 Font = new Font("Segoe UI", 10),
-                Text = "95773397"
+                Text = "94866744"
             };
 
             dtpBirthDate = new DateTimePicker
@@ -293,6 +293,11 @@ namespace Oyutan_veb
                 $"Тэтгэлэг: {scholarship}\n" +
                 $"Хичээл: {selectedSubjects}\n" +
                 $"Хэл: {language}";
+        }
+
+        private void InitializeComponent()
+        {
+
         }
     }
 }
