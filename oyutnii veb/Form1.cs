@@ -32,6 +32,8 @@ namespace Oyutan_veb
 
         public Form1()
         {
+            InitializeComponent();
+
             Text = "Form1";
             Size = new Size(920, 620);
             MinimumSize = new Size(900, 600);
@@ -51,7 +53,7 @@ namespace Oyutan_veb
                 Location = new Point(25, 22),
                 Size = new Size(135, 25),
                 Font = new Font("Segoe UI", 10),
-                Text = "M.IT24D017"
+                Text = "M.IT24D013"
             };
 
             chkScholarship = new CheckBox
@@ -123,7 +125,7 @@ namespace Oyutan_veb
                 Location = new Point(25, 392),
                 Size = new Size(135, 25),
                 Font = new Font("Segoe UI", 10),
-                Text = "94866744"
+                Text = "95773397"
             };
 
             dtpBirthDate = new DateTimePicker
@@ -187,8 +189,10 @@ namespace Oyutan_veb
                 Size = new Size(145, 210),
                 BorderStyle = BorderStyle.FixedSingle,
                 SizeMode = PictureBoxSizeMode.StretchImage,
-                BackColor = Color.Gainsboro
+                BackColor = Color.Gainsboro,
+                Cursor = Cursors.Hand
             };
+            picAvatar.Click += (s, e) => SelectAvatarImage();
 
             // БАРУУН ХЭСЭГ: DataGridView, TreeView, Дэлгэрэнгүй тайлангийн талбар
             dgvStudents = new DataGridView
@@ -226,6 +230,8 @@ namespace Oyutan_veb
                 lblTotal, lnkClear, lstLanguages, picAvatar,
                 dgvStudents, tvDepartments, rtbSummary
             });
+
+            picAvatar.BringToFront();
         }
 
         private void PopulateDepartmentsTree()
@@ -295,9 +301,21 @@ namespace Oyutan_veb
                 $"Хэл: {language}";
         }
 
+        private void SelectAvatarImage()
+        {
+            using OpenFileDialog dialog = new OpenFileDialog();
+            dialog.Title = "Оюутны зураг сонгох";
+            dialog.Filter = "Зургийн файл (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp";
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                picAvatar.Image?.Dispose();
+                picAvatar.Image = Image.FromFile(dialog.FileName);
+            }
+        }
+
         private void InitializeComponent()
         {
-
         }
     }
 }
